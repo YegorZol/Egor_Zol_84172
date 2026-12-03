@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Все статьи{% endblock %}
+{% block content %}
+  <div class="feed-intro">
+    <h1>Публикации</h1>
+    <span class="counter">{{ articles|length }}</span>
+  </div>
+
+  {% if articles %}
+    <div class="article-list">
+      {% for article in articles %}
+        <article class="article-row">
+          <div class="article-body">
+            <h2>{{ article.title }}</h2>
+            <p class="article-content">{{ article.content }}</p>
+          </div>
+          <div class="article-meta">
+            <time datetime="{{ article.created_at|date:'c' }}">{{ article.created_at|date:'d.m.Y' }}</time>
+            <a class="edit-link" href="{% url 'articles:edit' article.pk %}">Изменить</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <p>Записей пока нет.</p>
+      <a class="button" href="{% url 'articles:create' %}">Написать первую</a>
+    </div>
+  {% endif %}
+{% endblock %}

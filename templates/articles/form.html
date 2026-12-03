@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block content %}
+  <form method="post" class="editor-layout">
+    {% csrf_token %}
+
+    <div class="editor-header">
+      <div>
+        <a class="back-link" href="{% url 'articles:list' %}">← Назад к списку</a>
+        <h1>{{ page_title }}</h1>
+      </div>
+      <div class="form-actions">
+        <a class="button button-secondary" href="{% url 'articles:list' %}">Отмена</a>
+        <button class="button" type="submit">{{ submit_label }}</button>
+      </div>
+    </div>
+
+    {% if form.non_field_errors %}
+      <div class="form-error" role="alert">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    <div class="editor-fields">
+      <div class="field-group">
+        <label for="{{ form.title.id_for_label }}">Заголовок</label>
+        {{ form.title }}
+        {% if form.title.errors %}<div class="form-error" role="alert">{{ form.title.errors }}</div>{% endif %}
+      </div>
+
+      <div class="field-group">
+        <label for="{{ form.content.id_for_label }}">Текст</label>
+        {{ form.content }}
+        {% if form.content.errors %}<div class="form-error" role="alert">{{ form.content.errors }}</div>{% endif %}
+      </div>
+    </div>
+  </form>
+{% endblock %}
